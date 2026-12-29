@@ -222,6 +222,7 @@ the Python stack locally. See `vercel.json` for the deployment config.
 
 - [@bhuvaneshnallapati](https://github.com/bhuvaneshnallapati)
 - [@ajnbandkar](https://github.com/ajnbandkar)
+- [@suryasureshbabu09](https://github.com/suryasureshbabu09)
 
 ## Contributing
 
