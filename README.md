@@ -170,6 +170,36 @@ The classifier averages tight and wide crops to reduce position sensitivity.
 It still cannot directly measure material chemistry, weight, depth, grease, or
 moisture. Treat it as a hackathon prototype, not production equipment.
 
+## Serial command reference
+
+| Code | Destination | 3-servo sketch pin | Closing behavior |
+| --- | --- | --- | --- |
+| `G` | `GARBAGE` | GPIO 22 | Closes after a 3-second delay |
+| `R` | `RECYCLING` | GPIO 12 | Closes after a 3-second delay |
+| `C` | `COMPOST` | GPIO 14 | Closes after ultrasonic confirmation (2–9 cm) |
+| `H` | `HAZARDOUS` | — | Not mapped to a servo in the 3-servo sketch |
+| `U` | `UNKNOWN` | — | Sent after 2 matching votes; not mapped in the 3-servo sketch |
+| `N` | No action | — | Keeps all compartments closed while checking, empty, or low confidence |
+
+## macOS / Linux quick start
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+export WASTEVISION_SERIAL_PORT="/dev/ttyUSB0" # or /dev/cu.* on macOS
+export WASTEVISION_CAMERA_INDEX="0"
+python wastevision_ai.py
+```
+
+## Troubleshooting
+
+- **Compartments stay closed (`N`):** Confirm bright, even lighting, a plain non-reflective background, one item inside the marked box, and hands out of frame. If valid items are still rejected, tune `WASTEVISION_MIN_SIMILARITY` (`0.18`), `WASTEVISION_MIN_MARGIN` (`0.004`), or `WASTEVISION_CONFLICT_MARGIN` (`0.008`) across multiple labeled examples.
+- **Dashboard stays offline:** Verify the controller is connected on `COM5` (or your `WASTEVISION_SERIAL_PORT` value) and that the Arduino IDE Serial Monitor or another serial app isn't holding the port open.
+- **Wrong or missing webcam feed:** Change `WASTEVISION_CAMERA_INDEX` from `0` to `1` (or your external camera's index).
+- **Local sorting differences:** The default profile links to Toronto guidance while the demo login uses `MississaugaMall` — check local mall/municipal rules before deployment.
+
 ## Dashboard sign-in
 
 The dashboard has a single demo account, checked client-side only (no
